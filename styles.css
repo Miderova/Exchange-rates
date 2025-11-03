@@ -1,0 +1,156 @@
+:root {
+  --accent: #0078ff;
+  --accent-hover: #005fcc;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6c757d;
+
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --radius: 14px;
+  --transition: 0.25s ease;
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: var(--font);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  transition: transform var(--transition);
+}
+
+.container:hover {
+  transform: translateY(-3px);
+}
+
+.logo {
+  width: 110px;
+  opacity: 0.9;
+  user-select: none;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+.info-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.controls-wrapper {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.select-control,
+.input-control {
+  flex: 1;
+  min-width: 120px;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid #d9dee5;
+  border-radius: var(--radius);
+  background: #f9fafc;
+  transition: all var(--transition);
+}
+
+.select-control:hover,
+.input-control:focus {
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(0, 120, 255, 0.2);
+  outline: none;
+}
+
+.input-control {
+  max-width: 180px;
+  text-align: right;
+}
+
+.swap-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.swap-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+[data-comparison-info] {
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 2rem 1rem;
+  }
+
+  .controls-wrapper {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .swap-btn {
+    width: 100%;
+  }
+
+  .input-control {
+    max-width: none;
+  }
+}
